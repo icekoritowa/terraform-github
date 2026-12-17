@@ -1,9 +1,9 @@
 terraform {
   required_version = ">= 1.6.0"
   required_providers {
-    restapi = {
-      source  = "Mastercard/restapi"
-      version = "1.20.0"
+    restful = {
+      source  = "magodo/restful"
+      version = "0.26.0"
     }
     github = {
       source  = "integrations/github"
@@ -19,11 +19,10 @@ variable "github_api_token" {
   type      = string
   sensitive = true
 }
-provider "restapi" {
-  uri = "https://api.github.com"
-  headers = {
+provider "restful" {
+  base_url = "https://api.github.com"
+  header = {
     Authorization = "Bearer ${var.github_api_token}"
     Accept        = "application/vnd.github+json"
   }
-  write_returns_object = true
 }
